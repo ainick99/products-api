@@ -21,8 +21,16 @@ public class ProductController {
         return productService.getAllProducts();
     }
 
+    // TEMPORARY (Tutorial 5): Product is abstract, so Jackson cannot build
+    // one from JSON. Accepting a concrete subclass keeps POST working until
+    // Lectures 6 and 7 add proper subtype handling.
     @PostMapping("/products")
-    public Product createProduct(@RequestBody Product product) {
+    public Product createProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
+    }
+
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
     }
 }
